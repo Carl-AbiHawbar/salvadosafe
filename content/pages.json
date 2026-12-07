@@ -213,16 +213,16 @@
       "text": "Browse a wide range of safes and security products live in our showroom. Compare high-security safes, fire-rated safes, vault doors, luxury safes, and watch storage, and receive professional guidance before you decide.",
       "images": [
         {
-          "src": "/images/brand/showroom-carousel-1.jpg",
-          "alt": "Salvado showroom interior with high-security safes on display",
-          "caption": "Compare high-security safes, fire-rated models, and vault solutions on the showroom floor."
-        },
-        {
-          "src": "/images/brand/showroom-carousel-2.jpg",
-          "alt": "Salvado showroom exterior with Ferrari at Zalka",
+          "src": "/images/brand/salvado-storefront-yellow-car.webp",
+          "alt": "Salvado showroom exterior with yellow Ferrari and branded service vehicle.",
           "caption": "Visit Lebanon's leading safe showroom in Zalka and explore solutions in person.",
           "imgClass": "object-[center_32%]",
           "captionOverlay": false
+        },
+        {
+          "src": "/images/brand/showroom-carousel-1.jpg",
+          "alt": "Salvado showroom interior with high-security safes on display",
+          "caption": "Compare high-security safes, fire-rated models, and vault solutions on the showroom floor."
         },
         {
           "src": "/images/brand/showroom-carousel-3.jpg",

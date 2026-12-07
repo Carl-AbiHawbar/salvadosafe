@@ -21,10 +21,13 @@ export function ProductCard({ product }: { product: Product }) {
   const measurements = specLine(product.specs);
   // Cross-fade to the next gallery shot on hover. Only products with a gallery
   // get the second image, so the rest of the grid loads exactly as before.
-  const [image, hoverImage] = productImages(product);
+  // A text-only card carries no photograph at all, so it shows neither an
+  // image nor the "Photo on request" placeholder.
+  const [image, hoverImage] = product.textOnlyCard ? [] : productImages(product);
 
   return (
     <article className="group flex h-full flex-col overflow-hidden rounded-2xl border border-line bg-white shadow-card transition-all duration-300 hover:-translate-y-1 hover:border-brand/30 hover:shadow-soft">
+      {!product.textOnlyCard && (
       <Link
         href={href}
         className="relative block aspect-square overflow-hidden bg-surface"
@@ -63,6 +66,7 @@ export function ProductCard({ product }: { product: Product }) {
           </span>
         )}
       </Link>
+      )}
       <div className="flex flex-1 flex-col p-3 sm:p-4">
         {categoryLabel && (
           <p className="mb-1.5 text-center text-[10px] font-bold uppercase leading-snug tracking-wide text-brand sm:hidden">
@@ -80,7 +84,13 @@ export function ProductCard({ product }: { product: Product }) {
           </p>
         )}
         {product.desc && (
-          <p className="mt-1.5 hidden text-center text-[12px] leading-relaxed text-muted sm:block sm:text-left sm:text-[13px] md:line-clamp-2">
+          <p
+            className={`mt-1.5 hidden text-center text-[12px] leading-relaxed text-muted sm:block sm:text-left sm:text-[13px]${
+              // A text-only card has no photograph to carry it, so its copy is
+              // shown in full rather than clamped to two lines.
+              product.textOnlyCard ? "" : " md:line-clamp-2"
+            }`}
+          >
             {product.desc}
           </p>
         )}

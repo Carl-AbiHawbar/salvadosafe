@@ -2568,36 +2568,11 @@
     ]
   },
   {
-    "slug": "prefabricated-vault-rooms",
-    "name": "Prefabricated Vault Rooms",
-    "sub": "Project-Based Solution",
-    "desc": "Prefabricated vault room solutions for selected projects requiring certified protection and professional installation.",
-    "image": "/images/products/Salvado-safes-in-Lebanon-vault-door-1.jpg",
-    "category": "vault-doors-vault-rooms",
-    "categories": [
-      "vault-doors-vault-rooms"
-    ],
-    "isProject": true,
-    "specs": {
-      "external": "Custom by project",
-      "internal": "Custom by project",
-      "lock": "Custom lock/access control options",
-      "fireRating": "Depending on selected solution",
-      "grade": "Up to Grade XIII KB",
-      "warranty": "Minimum 5 years depending on product"
-    },
-    "features": [
-      "Project-based specification",
-      "private consultation",
-      "professional delivery and installation."
-    ]
-  },
-  {
     "slug": "vault-doors",
     "name": "Vault Doors",
     "sub": "Project-Based Solution",
-    "desc": "Certified vault doors for banks, jewelers, villas, institutions, cash-related businesses and high-security private projects.",
-    "image": "/images/products/Salvado-safes-in-Lebanon-Vault-Door-3.jpg",
+    "desc": "Internationally certified vault doors for demanding private, commercial and institutional projects.",
+    "image": "/images/products/wertheim-vault-doors-range.webp",
     "category": "vault-doors-vault-rooms",
     "categories": [
       "vault-doors-vault-rooms"
@@ -2615,14 +2590,22 @@
       "Custom project-based solution",
       "professional delivery and installation",
       "technical consultation by Salvado."
-    ]
+    ],
+    "gallery": [
+      "/images/products/wertheim-vault-doors-range.webp",
+      "/images/products/wertheim-vault-door-configurations.webp",
+      "/images/products/wertheim-vault-day-door.webp",
+      "/images/products/salvado-vault-door.webp",
+      "/images/products/wertheim-vault-door-installation-team.webp"
+    ],
+    "textOnlyCard": true
   },
   {
     "slug": "vault-rooms",
     "name": "Vault Rooms",
     "sub": "Project-Based Solution",
-    "desc": "Complete vault room solutions for secure storage rooms, institutional storage, cash rooms and premium private projects.",
-    "image": "/images/products/Salvado-safes-in-Lebanon-vault-door-2.jpg",
+    "desc": "Complete certified vault rooms and prefabricated modular strongrooms, with professional project implementation.",
+    "image": "/images/products/wertheim-modular-vault-room.webp",
     "category": "vault-doors-vault-rooms",
     "categories": [
       "vault-doors-vault-rooms"
@@ -2641,7 +2624,11 @@
       "technical planning",
       "European-standard project execution",
       "after-sales technical support."
-    ]
+    ],
+    "gallery": [
+      "/images/products/wertheim-modular-vault-room.webp"
+    ],
+    "textOnlyCard": true
   },
   {
     "slug": "dep800l",

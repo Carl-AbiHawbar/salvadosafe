@@ -149,6 +149,8 @@ const NESTED_CATEGORY_MAP: Record<string, string> = {
 const MERGED_PRODUCT_MAP: Record<string, string> = {
   // Same machine as the BCS-160, listed twice under a generic name.
   "salvado-heavy-duty-money-counter": "/product/bcs-160",
+  // Prefabricated strongrooms are presented as part of Vault Rooms.
+  "prefabricated-vault-rooms": "/product/vault-rooms",
 };
 
 function withSlashVariants(source: string, destination: string): LegacyRedirect[] {

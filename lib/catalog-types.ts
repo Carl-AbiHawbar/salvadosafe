@@ -24,6 +24,8 @@ export type Product = {
   sub: string | null;
   isProject: boolean;
   colors?: string[];
+  /** Render this product's catalogue card without a photograph. */
+  textOnlyCard?: boolean;
   specs: ProductSpecs;
   features: string[];
   /** Product-specific FAQs. When set, shown instead of category FAQs. */
