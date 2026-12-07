@@ -424,6 +424,27 @@
         ]
       },
       {
+        "name": "AM-45LE",
+        "specs": {
+          "external": "800 x 700 x 550",
+          "internal": "700 x 600 x 395",
+          "weight": "425",
+          "volume": "166 L",
+          "shelves": "3",
+          "bolts": "12",
+          "lock": "High-security lock configuration depending on model",
+          "warranty": "5 years"
+        },
+        "features": [
+          "50 mm thick door and body",
+          "M-12 anchor 50 kN included",
+          "drill-proof armour plating",
+          "advanced re-locking system in case of attack",
+          "tip-proof height-adjustable shelves except AM-1",
+          "RAL Design 000 35 00."
+        ]
+      },
+      {
         "name": "AM-5LE",
         "specs": {
           "external": "950 x 550 x 550",
@@ -535,6 +556,27 @@
           "internal": "1300 x 550 x 495",
           "weight": "715",
           "volume": "354 L",
+          "shelves": "5",
+          "bolts": "16",
+          "lock": "High-security lock configuration depending on model",
+          "warranty": "5 years"
+        },
+        "features": [
+          "50 mm thick door and body",
+          "M-12 anchor 50 kN included",
+          "drill-proof armour plating",
+          "advanced re-locking system in case of attack",
+          "tip-proof height-adjustable shelves except AM-1",
+          "RAL Design 000 35 00."
+        ]
+      },
+      {
+        "name": "AM-85LE",
+        "specs": {
+          "external": "1400 x 800 x 650",
+          "internal": "1300 x 700 x 495",
+          "weight": "820",
+          "volume": "450 L",
           "shelves": "5",
           "bolts": "16",
           "lock": "High-security lock configuration depending on model",
@@ -830,9 +872,31 @@
         "name": "AP-2LE",
         "specs": {
           "external": "500 x 450 x 450",
-          "internal": "400 x 350 x 395",
+          "internal": "400 x 350 x 295",
           "weight": "210",
           "volume": "41 L",
+          "shelves": "2",
+          "bolts": "12",
+          "lock": "High-security lock configuration depending on model",
+          "warranty": "5 years"
+        },
+        "features": [
+          "50 mm thick door and body",
+          "M-16 anchor 100 kN included",
+          "floor and wall anchoring",
+          "drill-proof armour plating",
+          "advanced re-locking system in case of attack",
+          "tip-proof height-adjustable shelves",
+          "RAL Design 000 65 00."
+        ]
+      },
+      {
+        "name": "AP-25LE",
+        "specs": {
+          "external": "500 x 550 x 550",
+          "internal": "400 x 450 x 395",
+          "weight": "280",
+          "volume": "71 L",
           "shelves": "2",
           "bolts": "12",
           "lock": "High-security lock configuration depending on model",

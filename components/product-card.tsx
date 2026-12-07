@@ -2,9 +2,23 @@ import Link from "next/link";
 import type { Product } from "@/lib/catalog-types";
 import { productCategoryLabel, productImages } from "@/lib/catalog-types";
 
+/**
+ * "590 x 420 x 480" + "95" -> "590 × 420 × 480 mm (H × W × D) · 95 kg".
+ * Returns null unless the external spec is a plain three-part measurement, so
+ * entries like the vault doors' "Custom by project" show nothing rather than
+ * a malformed line.
+ */
+function specLine(specs: Product["specs"]): string | null {
+  const dims = specs.external?.trim().match(/^(\d+)\s*x\s*(\d+)\s*x\s*(\d+)$/i);
+  if (!dims) return null;
+  const size = `${dims[1]} × ${dims[2]} × ${dims[3]} mm (H × W × D)`;
+  return specs.weight ? `${size} · ${specs.weight} kg` : size;
+}
+
 export function ProductCard({ product }: { product: Product }) {
   const categoryLabel = productCategoryLabel(product);
   const href = `/product/${product.slug}`;
+  const measurements = specLine(product.specs);
   // Cross-fade to the next gallery shot on hover. Only products with a gallery
   // get the second image, so the rest of the grid loads exactly as before.
   const [image, hoverImage] = productImages(product);
@@ -60,6 +74,11 @@ export function ProductCard({ product }: { product: Product }) {
             {product.name}
           </h3>
         </Link>
+        {measurements && (
+          <p className="mt-1 text-center text-[11px] leading-snug text-muted sm:text-left sm:text-[12px]">
+            {measurements}
+          </p>
+        )}
         {product.desc && (
           <p className="mt-1.5 hidden text-center text-[12px] leading-relaxed text-muted sm:block sm:text-left sm:text-[13px] md:line-clamp-2">
             {product.desc}

@@ -15,9 +15,10 @@ export function CountUp({ value, className = "" }: { value: string; className?: 
   const parsed = useMemo(() => parseStatValue(value), [value]);
   const ref = useRef<HTMLParagraphElement>(null);
   const started = useRef(false);
-  const [display, setDisplay] = useState(() =>
-    parsed.prefix ? `${parsed.prefix}0` : `0${parsed.suffix}`
-  );
+  // Render the real figure first, so the server HTML and a reader without
+  // JavaScript show "40+" rather than "0+". The observer's first animation
+  // frame starts the count from zero, so the effect is unchanged on screen.
+  const [display, setDisplay] = useState(value);
 
   useEffect(() => {
     const el = ref.current;

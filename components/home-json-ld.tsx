@@ -45,6 +45,7 @@ export async function HomeJsonLd() {
           email: site.email,
           phone: site.phones.landline.tel,
           mapsUrl: site.maps,
+          hours: site.hours,
           ratingValue,
           reviewCount,
         }),

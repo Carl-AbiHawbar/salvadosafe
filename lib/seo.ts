@@ -236,6 +236,26 @@ export function productSchema(product: {
   };
 }
 
+const WEEKDAYS = ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday"];
+
+/**
+ * Pull "9:00" and "17:30" out of a display string like "Mon – Fri: 9:00 – 17:30",
+ * so the structured data cannot drift from the hours shown in the footer and on
+ * the contact page. Returns null when the string does not parse, so a bad read
+ * omits the block rather than publishing wrong hours.
+ */
+function openingHours(label: string | undefined, dayOfWeek: string | string[]) {
+  const match = label?.match(/(\d{1,2}:\d{2})\s*[–—-]\s*(\d{1,2}:\d{2})/);
+  if (!match) return null;
+  const pad = (time: string) => (time.length === 4 ? `0${time}` : time);
+  return {
+    "@type": "OpeningHoursSpecification",
+    dayOfWeek,
+    opens: pad(match[1]),
+    closes: pad(match[2]),
+  };
+}
+
 export function localBusinessSchema(input: {
   name: string;
   description: string;
@@ -243,9 +263,15 @@ export function localBusinessSchema(input: {
   email: string;
   phone: string;
   mapsUrl: string;
+  hours?: { weekdays: string; saturday: string };
   ratingValue?: string;
   reviewCount?: number;
 }) {
+  const openingHoursSpecification = [
+    openingHours(input.hours?.weekdays, WEEKDAYS),
+    openingHours(input.hours?.saturday, "Saturday"),
+  ].filter(Boolean);
+
   return {
     "@context": "https://schema.org",
     "@type": ["LocalBusiness", "Store"],
@@ -268,6 +294,7 @@ export function localBusinessSchema(input: {
       longitude: GEO.longitude,
     },
     areaServed: { "@type": "Country", name: "Lebanon" },
+    ...(openingHoursSpecification.length ? { openingHoursSpecification } : {}),
     sameAs: [input.mapsUrl],
     ...(input.ratingValue && input.reviewCount
       ? {
