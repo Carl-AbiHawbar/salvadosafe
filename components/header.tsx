@@ -22,6 +22,7 @@ const mainNav = [
   { label: "Home", href: "/" },
   { label: "Products", href: "/products", mega: "products" as const },
   { label: "Services", href: "/services", mega: "services" as const },
+  { label: "Professional Solutions", href: "/professional-solutions" },
   { label: "Blog", href: "/blog" },
   { label: "About", href: "/about" },
   { label: "Contact", href: "/contact" },
@@ -238,6 +239,7 @@ export function Header({
                 ))}
               </MobileGroup>
 
+              <Link href="/professional-solutions" onClick={() => setMobileOpen(false)} className="block rounded-lg px-3 py-3 text-[15px] font-semibold text-ink hover:bg-surface">Professional Solutions</Link>
               <Link href="/blog" className="block rounded-lg px-3 py-3 text-[15px] font-semibold text-ink hover:bg-surface">Blog</Link>
               <Link href="/about" className="block rounded-lg px-3 py-3 text-[15px] font-semibold text-ink hover:bg-surface">About</Link>
               <Link href="/contact" className="block rounded-lg px-3 py-3 text-[15px] font-semibold text-ink hover:bg-surface">Contact</Link>

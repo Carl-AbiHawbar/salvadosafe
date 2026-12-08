@@ -1,55 +1,75 @@
-import { SectionHeading } from "@/components/sections";
+import Link from "next/link";
 import { Reveal } from "@/components/reveal";
 import { GetQuoteButton } from "@/components/cta";
+import { getBlog } from "@/lib/blog";
+import { ArrowIcon } from "@/components/icons";
 import { pageMetadata } from "@/lib/seo";
 
+const blog = getBlog();
+
 export const metadata = pageMetadata({
-  title: "Safe and Security Guides | Salvado Blog",
-  description:
-    "Expert guides on choosing safes, fire ratings, security grades, vault doors, and secure storage in Lebanon from Salvado Safe.",
+  title: blog.index.seo.title.replace(" | Salvado", ""),
+  description: blog.index.seo.description,
   path: "/blog",
-  keywords: ["safe buying guide Lebanon", "fire rating guide", "security grade guide", "vault door guide"],
+  keywords: [
+    "safe buying guide Lebanon",
+    "jewellery store safe Lebanon",
+    "luxury safe Lebanon",
+    "vault door guide Lebanon",
+  ],
 });
 
-const topics = [
-  { title: "How to Choose the Right Safe", text: "Understand security grades, fire ratings, size, and lock types before you buy." },
-  { title: "Fire Ratings Explained", text: "What fire-resistant safes protect, and how long their ratings last." },
-  { title: "Security Grades I–V", text: "What each certified grade means and which fits your needs." },
-  { title: "Vault Doors and Secure Rooms", text: "Planning a vault project for a villa, jeweler, or institution." },
-  { title: "Caring for Your Safe", text: "Maintenance, lock service, and keeping your safe working correctly." },
-  { title: "Watch Winders and Luxury Storage", text: "Keeping automatic watches wound and collectibles secure." },
-];
-
 export default function BlogPage() {
+  const { index, articles } = blog;
+
   return (
     <>
       <section className="bg-ink">
         <div className="container-x py-20 md:py-24">
           <Reveal className="max-w-2xl">
-            <p className="mb-4 text-[12px] font-bold uppercase tracking-[0.18em] text-brand">Guides and Insights</p>
+            <p className="mb-4 text-[12px] font-bold uppercase tracking-[0.18em] text-brand">{index.eyebrow}</p>
             <h1 className="font-display text-4xl font-bold leading-[1.1] text-white md:text-[52px]">
-              Salvado Security Guides
+              {index.title}
             </h1>
-            <p className="mt-5 max-w-xl text-[16px] leading-relaxed text-white/80">
-              Practical guides to help you choose, install, and care for safes, vault doors, and secure storage. Full
-              articles are on the way. Meanwhile, our team is always available to answer your questions directly.
-            </p>
+            <p className="mt-5 max-w-xl text-[16px] leading-relaxed text-white/80">{index.intro}</p>
             <GetQuoteButton variant="primaryLight" className="mt-8" />
           </Reveal>
         </div>
       </section>
 
       <section className="bg-white">
-        <div className="container-x py-20 md:py-24">
-          <Reveal>
-            <SectionHeading eyebrow="Topics" title="What We'll Cover" />
-          </Reveal>
-          <div className="mt-14 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
-            {topics.map((t, i) => (
-              <Reveal key={t.title} delay={i * 60} className="rounded-2xl border border-line bg-white p-7 shadow-card">
-                <h3 className="text-[16px] font-bold text-ink">{t.title}</h3>
-                <p className="mt-2 text-[14px] leading-relaxed text-muted">{t.text}</p>
-                <span className="mt-4 inline-block rounded-full bg-surface px-3 py-1 text-[12px] font-semibold text-muted">Coming soon</span>
+        <div className="container-x py-16 md:py-24">
+          <div className="grid gap-6 sm:grid-cols-2">
+            {articles.map((article, i) => (
+              <Reveal key={article.slug} delay={(i % 2) * 80}>
+                <article className="group flex h-full flex-col overflow-hidden rounded-2xl border border-line bg-white shadow-card transition-all duration-300 hover:-translate-y-1 hover:border-brand/30 hover:shadow-soft">
+                  <Link
+                    href={`/blog/${article.slug}`}
+                    className="block aspect-[16/10] overflow-hidden bg-surface"
+                    aria-label={`Read ${article.title}`}
+                  >
+                    {/* eslint-disable-next-line @next/next/no-img-element */}
+                    <img
+                      src={article.thumbnail.src}
+                      alt={article.thumbnail.alt}
+                      loading="lazy"
+                      className="h-full w-full object-cover transition-transform duration-700 group-hover:scale-[1.04]"
+                    />
+                  </Link>
+                  <div className="flex flex-1 flex-col p-6">
+                    <h2 className="font-display text-[21px] font-bold leading-tight text-ink transition-colors group-hover:text-brand">
+                      <Link href={`/blog/${article.slug}`}>{article.title}</Link>
+                    </h2>
+                    <p className="mt-3 text-[14.5px] leading-relaxed text-ink-2">{article.excerpt}</p>
+                    <Link
+                      href={`/blog/${article.slug}`}
+                      className="mt-auto inline-flex items-center gap-2 pt-6 text-[14px] font-semibold text-brand"
+                    >
+                      Read Article
+                      <ArrowIcon width={15} height={15} />
+                    </Link>
+                  </div>
+                </article>
               </Reveal>
             ))}
           </div>

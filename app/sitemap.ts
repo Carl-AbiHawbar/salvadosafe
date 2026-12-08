@@ -1,6 +1,7 @@
 import type { MetadataRoute } from "next";
 import { getCategories, getPublicProducts } from "@/lib/catalog";
 import { getGrades } from "@/lib/grades";
+import { getArticles } from "@/lib/blog";
 import { SITE_URL } from "@/lib/seo";
 
 export default function sitemap(): MetadataRoute.Sitemap {
@@ -13,6 +14,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     "/services",
     "/contact",
     "/blog",
+    "/professional-solutions",
     "/sitemap",
     "/privacy-policy",
     "/terms",
@@ -44,5 +46,12 @@ export default function sitemap(): MetadataRoute.Sitemap {
     priority: 0.75,
   }));
 
-  return [...staticPages, ...categories, ...grades, ...products];
+  const articles = getArticles().map((article) => ({
+    url: `${SITE_URL}/blog/${article.slug}`,
+    lastModified: now,
+    changeFrequency: "monthly" as const,
+    priority: 0.7,
+  }));
+
+  return [...staticPages, ...categories, ...grades, ...products, ...articles];
 }

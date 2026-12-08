@@ -6,12 +6,14 @@ import { FAQ } from "@/components/faq";
 import { ProductCard } from "@/components/cards";
 import { SectionHeading } from "@/components/sections";
 import { ProductGallery } from "@/components/product-gallery";
+import { CustomLuxurySafePage } from "@/components/custom-luxury-safe";
 import { GetQuoteButton } from "@/components/cta";
 import { getPublicProducts, getProduct, getCategory, similarProducts, isPublicProduct, type Product } from "@/lib/catalog";
 import { productImages, resolveProductFaqs } from "@/lib/catalog-types";
 import { gradeForProductSub } from "@/lib/grades";
+import { getPagesContent } from "@/lib/content";
 import { productShareMetadata } from "@/lib/share-metadata";
-import { breadcrumbSchema, faqSchema, productSchema } from "@/lib/seo";
+import { breadcrumbSchema, faqSchema, productSchema, pageMetadata } from "@/lib/seo";
 import { JsonLd } from "@/components/json-ld";
 import { CheckIcon, ShieldIcon, TruckIcon } from "@/components/icons";
 
@@ -23,6 +25,15 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
   const { slug } = await params;
   const product = getProduct(slug);
   if (!product) return { title: "Product" };
+  if (product.slug === "custom-luxury-safe") {
+    const luxury = getPagesContent().customLuxurySafe;
+    return pageMetadata({
+      title: luxury.seo.title.replace(" | Salvado", ""),
+      description: luxury.seo.description,
+      path: `/product/${product.slug}`,
+      image: luxury.hero.image.src,
+    });
+  }
   return productShareMetadata({
     name: product.name,
     desc: product.desc,
@@ -59,6 +70,12 @@ export default async function ProductPage({ params }: { params: Promise<{ slug: 
     const grade = gradeForProductSub(product.sub);
     if (grade) redirect(`/grade/${grade.slug}`);
     notFound();
+  }
+
+  // Custom Luxury Safes keeps this URL but has a bespoke body rather than the
+  // standard product template, so it is rendered from its own component.
+  if (product.slug === "custom-luxury-safe") {
+    return <CustomLuxurySafePage content={getPagesContent().customLuxurySafe} />;
   }
 
   const category = getCategory(product.category);

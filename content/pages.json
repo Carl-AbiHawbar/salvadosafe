@@ -480,5 +480,507 @@
   "contact": {
     "heroImage": "/images/brand/contact-hero-v2.jpg",
     "showroomImage": "/images/brand/contact-showroom.jpg"
+  },
+  "professionalSolutions": {
+    "seo": {
+      "title": "Professional Security Solutions in Lebanon | Salvado",
+      "description": "Certified safes, vault doors, vault rooms and specialist security services for jewellery retailers, banks, developers, hotels and institutions."
+    },
+    "hero": {
+      "eyebrow": "Professional Solutions",
+      "title": "Professional Security Solutions",
+      "tagline": "Specialised expertise. Internationally certified protection. Complete project execution.",
+      "paragraphs": [
+        "With over 40 years of specialised experience, Salvado has established itself as a leader in physical security, earning the trust of thousands of VIP clients, prominent businesses and institutions.",
+        "Our expertise is built on extensive practical experience across multiple industries, serving individual establishments, major developments and multi-location organisations.",
+        "From professional recommendations and technical consultation to delivery, installation and continuing after-sales support, we maintain the highest standards of quality, reliability and service."
+      ],
+      "stats": [
+        {
+          "value": "40+",
+          "label": "Years of specialised experience"
+        },
+        {
+          "value": "Thousands",
+          "label": "Of VIP clients served"
+        },
+        {
+          "value": "A–Z",
+          "label": "Complete project execution"
+        }
+      ]
+    },
+    "sectorsHeading": "Industries We Serve",
+    "sectors": [
+      {
+        "icon": "gem",
+        "title": "Jewellery & Luxury Retail",
+        "paragraphs": [
+          "Salvado provides advanced security solutions for jewellers, luxury watch retailers, precious metal businesses and high-value inventory.",
+          "Our internationally certified safe range extends from Grade I to Grade V, complemented by certified vault doors and complete vault rooms for projects requiring even higher levels of protection.",
+          "We understand the security requirements of the jewellery industry and provide professional solutions backed by discretion, expertise and dedicated technical support."
+        ],
+        "links": [
+          {
+            "label": "High-Security Safes",
+            "href": "/category/high-security-safes"
+          },
+          {
+            "label": "Vault Doors",
+            "href": "/product/vault-doors"
+          },
+          {
+            "label": "Vault Rooms",
+            "href": "/product/vault-rooms"
+          }
+        ]
+      },
+      {
+        "icon": "landmark",
+        "title": "Banks & Financial Institutions",
+        "paragraphs": [
+          "We provide specialised security solutions for banks, financial institutions, exchange offices and cash-handling businesses.",
+          "Our extensive range includes certified high-security safes, vault doors and vault rooms up to Grade XIII KB, safe deposit box systems, deposit safes and professional cash-handling equipment."
+        ],
+        "links": [
+          {
+            "label": "High-Security Safes",
+            "href": "/category/high-security-safes"
+          },
+          {
+            "label": "Vault Doors",
+            "href": "/product/vault-doors"
+          },
+          {
+            "label": "Vault Rooms",
+            "href": "/product/vault-rooms"
+          },
+          {
+            "label": "Cash Handling Solutions",
+            "href": "/category/cash-handling-solutions"
+          }
+        ]
+      },
+      {
+        "icon": "construction",
+        "title": "Developers & Contractors",
+        "paragraphs": [
+          "Salvado works alongside developers, contractors and project consultants throughout residential, commercial and institutional developments.",
+          "From initial planning and product specification to specialised delivery and professional installation, our team coordinates security requirements with the wider project."
+        ],
+        "links": [
+          {
+            "label": "High-Security Safes",
+            "href": "/category/high-security-safes"
+          },
+          {
+            "label": "Concealed & Camouflage Safes",
+            "href": "/category/concealed-camouflage-safes"
+          },
+          {
+            "label": "Custom Luxury Safes",
+            "href": "/product/custom-luxury-safe"
+          },
+          {
+            "label": "Vault Doors",
+            "href": "/product/vault-doors"
+          },
+          {
+            "label": "Vault Rooms",
+            "href": "/product/vault-rooms"
+          },
+          {
+            "label": "Services",
+            "href": "/services"
+          }
+        ]
+      },
+      {
+        "icon": "building",
+        "title": "Corporate, Governmental & International Institutions",
+        "paragraphs": [
+          "With extensive experience serving corporate and institutional clients, Salvado provides professional security solutions for companies, government bodies, embassies and international organisations.",
+          "Our range addresses the protection of important records, valuable assets and sensitive materials, supported by professional installation, maintenance and dedicated technical assistance."
+        ],
+        "links": [
+          {
+            "label": "High-Security Safes",
+            "href": "/category/high-security-safes"
+          },
+          {
+            "label": "Fire-Resistant Safes",
+            "href": "/category/fire-resistant-safes"
+          },
+          {
+            "label": "Vault Rooms",
+            "href": "/product/vault-rooms"
+          },
+          {
+            "label": "Services",
+            "href": "/services"
+          }
+        ]
+      },
+      {
+        "icon": "hotel",
+        "title": "Hotels & Hospitality",
+        "paragraphs": [
+          "We provide comprehensive security solutions for hotels, resorts, serviced apartments and hospitality developments.",
+          "From dedicated guest-room safes to management security, cash-handling equipment and fire-resistant storage, Salvado supports both individual establishments and large-scale hospitality projects."
+        ],
+        "links": [
+          {
+            "label": "Hotel Safes",
+            "href": "/category/hotel-safes"
+          },
+          {
+            "label": "Fire-Resistant Safes",
+            "href": "/category/fire-resistant-safes"
+          },
+          {
+            "label": "Cash Handling Solutions",
+            "href": "/category/cash-handling-solutions"
+          },
+          {
+            "label": "Services",
+            "href": "/services"
+          }
+        ]
+      },
+      {
+        "icon": "compass",
+        "title": "Architects & Interior Designers",
+        "paragraphs": [
+          "Salvado works closely with architects and interior designers to integrate security into exceptional spaces.",
+          "Our extensive range includes concealed and camouflage safes, built-in wall safes, certified high-security safes and bespoke luxury safes with virtually unlimited customisation possibilities.",
+          "Our reliability, technical expertise and attention to detail make us a trusted choice for demanding architectural and interior design projects."
+        ],
+        "links": [
+          {
+            "label": "Custom Luxury Safes",
+            "href": "/product/custom-luxury-safe"
+          },
+          {
+            "label": "Concealed & Camouflage Safes",
+            "href": "/category/concealed-camouflage-safes"
+          },
+          {
+            "label": "High-Security Safes",
+            "href": "/category/high-security-safes"
+          },
+          {
+            "label": "Vault Doors",
+            "href": "/product/vault-doors"
+          },
+          {
+            "label": "Services",
+            "href": "/services"
+          }
+        ]
+      }
+    ],
+    "expertise": {
+      "title": "Expertise You Can Rely On. Confidentiality You Can Trust.",
+      "intro": "At Salvado, we understand that professional security requires more than exceptional products. It demands experience, technical expertise, reliability and absolute discretion.",
+      "points": [
+        "Over 40 years of specialised security expertise.",
+        "Extensive experience across commercial and institutional projects.",
+        "Internationally certified security solutions.",
+        "Dedicated, highly trained technical professionals.",
+        "Complete project execution from consultation to installation.",
+        "Coordinated supply and installation across multiple locations.",
+        "Long-term maintenance and after-sales support.",
+        "Strict confidentiality and respect for client privacy."
+      ],
+      "closing": "We stand behind the quality of our products, the professionalism of our team and the excellence of our service.",
+      "image": {
+        "src": "/images/editorial/salvado-crane-delivery.webp",
+        "alt": "Salvado specialised crane-assisted delivery of a safe.",
+        "caption": "Specialised crane-assisted delivery."
+      }
+    },
+    "cta": {
+      "title": "Discuss Your Project",
+      "text": "Work with an established specialist that understands the demands of professional security.",
+      "button": {
+        "label": "Discuss Your Project",
+        "href": "/contact"
+      }
+    }
+  },
+  "customLuxurySafe": {
+    "seo": {
+      "title": "Custom Luxury Safes for Watches and Jewellery | Salvado",
+      "description": "Explore Grade I–V luxury safes, bespoke interiors, personalised finishes and digital renderings with Salvado in Lebanon."
+    },
+    "hero": {
+      "eyebrow": "The Bespoke Collection",
+      "title": "Custom Luxury Safes",
+      "tagline": "Exceptional security. Refined craftsmanship. Individually designed.",
+      "intro": "At Salvado, we combine certified high-security protection with virtually unlimited design possibilities, creating exceptional safes tailored to your lifestyle, personal collection and architectural environment.",
+      "buttons": [
+        {
+          "label": "Request a Private Consultation",
+          "href": "/contact"
+        },
+        {
+          "label": "Explore the collection",
+          "href": "#collection"
+        }
+      ],
+      "image": {
+        "src": "/images/luxury/01-champagne-safe-quilted-exterior.webp",
+        "alt": "Champagne luxury safe with a quilted exterior and silver hardware"
+      }
+    },
+    "trustStrip": [
+      {
+        "value": "Grade I–V",
+        "label": "EN 1143-1 certified security"
+      },
+      {
+        "value": "35–170+ cm",
+        "label": "Available sizes"
+      },
+      {
+        "value": "Bespoke",
+        "label": "Personalised design"
+      }
+    ],
+    "intro": {
+      "title": "Security Without Compromising Design",
+      "text": "Our custom safes are available in EN 1143-1 certified resistance grades from I to V, with sizes ranging from approximately 35 cm to over 170 cm in height. Exterior personalisation is available from 35 cm, while customised interior configurations are available from 50 cm upwards."
+    },
+    "gallery": {
+      "heading": "Safe Designs",
+      "images": [
+        {
+          "src": "/images/luxury/02-champagne-safe-wood-drawers.webp",
+          "alt": "Open champagne luxury safe with wood drawers and a cream quilted door lining"
+        },
+        {
+          "src": "/images/luxury/03-champagne-tall-safe-exterior.webp",
+          "alt": "Tall champagne luxury safe with its door slightly open"
+        },
+        {
+          "src": "/images/luxury/04-champagne-safe-watch-winders-quilted-interior.webp",
+          "alt": "Champagne luxury safe with watch winders, wood drawers and a teal quilted door lining"
+        },
+        {
+          "src": "/images/luxury/05-graphite-safe-exterior.webp",
+          "alt": "Graphite luxury safe with silver locking hardware and handle"
+        },
+        {
+          "src": "/images/luxury/06-graphite-safe-watch-storage.webp",
+          "alt": "Open graphite safe with watch winders, drawers and a quilted door lining"
+        },
+        {
+          "src": "/images/luxury/07-navy-blue-safe-watch-winders.webp",
+          "alt": "Navy-blue luxury safe with watch winders, shelving and drawers"
+        },
+        {
+          "src": "/images/luxury/08-charcoal-compact-safe-closed.webp",
+          "alt": "Compact charcoal luxury safe with black hardware"
+        },
+        {
+          "src": "/images/luxury/09-charcoal-compact-safe-ajar.webp",
+          "alt": "Charcoal compact luxury safe with door ajar"
+        },
+        {
+          "src": "/images/luxury/10-charcoal-compact-safe-wood-drawers.webp",
+          "alt": "Open charcoal compact luxury safe with warm wood drawers and cream interior"
+        },
+        {
+          "src": "/images/luxury/11-olive-green-safe-exterior.webp",
+          "alt": "Olive green luxury safe with black hardware"
+        },
+        {
+          "src": "/images/luxury/12-olive-green-safe-watch-winders.webp",
+          "alt": "Open olive green safe with watch winders and warm wood interior"
+        },
+        {
+          "src": "/images/luxury/13-black-gloss-safe-light-wood.webp",
+          "alt": "Gloss black luxury safe with watch winders and light wood drawers"
+        },
+        {
+          "src": "/images/luxury/14-black-tall-safe-exterior.webp",
+          "alt": "Tall dark luxury safe with a matching handle"
+        },
+        {
+          "src": "/images/luxury/15-black-tall-safe-watch-collection.webp",
+          "alt": "Open dark luxury safe with individual watch winders and wood shelves"
+        },
+        {
+          "src": "/images/luxury/16-silver-tall-safe-light-wood-interior.webp",
+          "alt": "Tall silver luxury safe with watch winders, illuminated wood drawers and shelves"
+        },
+        {
+          "src": "/images/luxury/17-champagne-safe-shelves-watch-winders.webp",
+          "alt": "Open champagne safe with watch winders, shelves and drawers"
+        },
+        {
+          "src": "/images/luxury/18-turquoise-safe-white-interior.webp",
+          "alt": "Turquoise safe with white interior, watch winders and drawers"
+        },
+        {
+          "src": "/images/luxury/19-silver-compact-safe-led-drawers.webp",
+          "alt": "Open light metallic compact safe with illuminated drawers"
+        },
+        {
+          "src": "/images/luxury/20-champagne-compact-safe-glass-shelves.webp",
+          "alt": "Open champagne compact safe with glass shelves and quilted door lining"
+        }
+      ]
+    },
+    "craftsmanship": {
+      "title": "Crafted by Master Craftsmen",
+      "text": "Our master craftsmen create exceptional interiors with meticulous attention to every detail. With virtually unlimited combinations of materials, colours and configurations, every safe becomes a unique creation.",
+      "bullets": [
+        "Custom drawer dimensions and configurations.",
+        "Premium wood and leather finishes.",
+        "Soft-close drawers.",
+        "Individually designed jewellery trays, from materials and colours to the arrangement of each compartment.",
+        "Dedicated watch and accessory compartments.",
+        "Automatic watch winders.",
+        "Adjustable glass shelves.",
+        "Integrated LED lighting.",
+        "Power outlets and USB charging."
+      ],
+      "images": [
+        {
+          "src": "/images/luxury/21-wood-drawers-jewellery-storage.webp",
+          "alt": "Rich wood drawers and fitted jewellery tray inside a luxury safe"
+        },
+        {
+          "src": "/images/luxury/22-dark-drawer-jewellery-compartments.webp",
+          "alt": "Fitted jewellery compartments within a dark luxury safe drawer"
+        },
+        {
+          "src": "/images/luxury/23-white-drawer-jewellery-tray.webp",
+          "alt": "White pull-out drawer with fitted jewellery compartments"
+        },
+        {
+          "src": "/images/luxury/24-white-drawer-watch-and-jewellery-tray.webp",
+          "alt": "White drawer with fitted compartments and padded storage roll"
+        },
+        {
+          "src": "/images/luxury/25-cream-drawer-fitted-tray.webp",
+          "alt": "Cream soft-close drawer with bespoke fitted tray"
+        },
+        {
+          "src": "/images/luxury/26-integrated-power-and-usb.webp",
+          "alt": "Integrated power outlets and charging connections inside a luxury safe"
+        },
+        {
+          "src": "/images/luxury/salvado-gold-custom-safe-interior.webp",
+          "alt": "Golden custom safe with wooden drawers and watch winders"
+        }
+      ]
+    },
+    "finishes": {
+      "title": "Every Detail Matters",
+      "text": "A distinctive finish tailored to your space and personal taste.",
+      "bullets": [
+        "Extensive RAL colour selection.",
+        "Matte, high-gloss, metallic and leather finishes.",
+        "Gold, silver and black chrome hardware.",
+        "Personalised handles, hinges and decorative details."
+      ],
+      "images": [
+        {
+          "src": "/images/luxury/27-champagne-quilted-door-hinge.webp",
+          "alt": "Close-up of champagne quilted door finish and matching hinge"
+        },
+        {
+          "src": "/images/luxury/28-graphite-quilted-door-detail.webp",
+          "alt": "Close-up of graphite luxury safe with quilted door lining and watch storage"
+        },
+        {
+          "src": "/images/luxury/29-graphite-safe-quilted-door.webp",
+          "alt": "Open graphite safe showcasing its quilted door panel and matching interior"
+        },
+        {
+          "src": "/images/luxury/30-champagne-door-finish.webp",
+          "alt": "Close-up of champagne lacquer and door finish"
+        },
+        {
+          "src": "/images/luxury/31-gold-metallic-finish-detail.webp",
+          "alt": "Close-up of gold-toned safe door finish and polished metal details"
+        },
+        {
+          "src": "/images/luxury/32-gold-toned-hinge-detail.webp",
+          "alt": "Close-up of gold-toned hinge and metallic exterior"
+        },
+        {
+          "src": "/images/luxury/33-silver-hinge-detail.webp",
+          "alt": "Silver safe hinge and metallic finish close-up"
+        },
+        {
+          "src": "/images/luxury/34-silver-safe-interior-detail.webp",
+          "alt": "Close-up of silver door finish and watch storage"
+        },
+        {
+          "src": "/images/luxury/35-turquoise-hinge-detail.webp",
+          "alt": "Close-up of turquoise lacquer and matching hinge"
+        }
+      ]
+    },
+    "bespokeRange": {
+      "title": "Bespoke Customisation Across Our Safe Range",
+      "paragraphs": [
+        "Our customisation expertise extends beyond our certified Grade I to V safes. We also offer individually crafted interiors for safes across our wider product range, including bespoke wooden furniture, soft-close drawers, personalised jewellery trays and custom storage arrangements.",
+        "Depending on the selected model, exterior colours can also be personalised. Our specialists guide you through the possibilities for your chosen safe."
+      ],
+      "images": [
+        {
+          "src": "/images/luxury/salvado-custom-wooden-drawers.webp",
+          "alt": "Bespoke wooden drawers in a wide safe"
+        },
+        {
+          "src": "/images/luxury/salvado-custom-vertical-interior.webp",
+          "alt": "Bespoke interior with wooden compartments and drawers"
+        }
+      ],
+      "note": "Examples of wider-range custom interiors."
+    },
+    "closing": [
+      {
+        "heading": "Visualise Your Safe Before Confirming",
+        "paragraphs": [
+          "A Salvado specialist can present a personalised digital rendering of your selected safe and proposed configuration before you confirm your order.",
+          "Visualise the finishes, materials, interior arrangement and overall design, refine the details and move forward with confidence."
+        ]
+      },
+      {
+        "heading": "Designed for Exceptional Spaces",
+        "paragraphs": [
+          "Whether integrated into a luxury residence, walk-in wardrobe, dressing room or private collection space, our safes are designed to complement the surrounding interior.",
+          "We work closely with architects and interior designers to ensure that each safe integrates seamlessly into its surroundings, complementing the architecture, materials and overall aesthetic of the space.",
+          "Our specialists manage the entire process from initial consultation and design to professional delivery, installation and dedicated after-sales support, with complete confidentiality."
+        ]
+      }
+    ],
+    "cta": {
+      "title": "Your Collection. Your Design. Your Safe.",
+      "text": "Discuss your requirements with our specialists.",
+      "button": {
+        "label": "Request a Private Consultation",
+        "href": "/contact"
+      }
+    },
+    "links": [
+      {
+        "label": "High-Security Safes",
+        "href": "/category/high-security-safes"
+      },
+      {
+        "label": "Luxury Safes & Watch Storage",
+        "href": "/category/luxury-safes-watch-storage"
+      },
+      {
+        "label": "Professional Solutions",
+        "href": "/professional-solutions"
+      }
+    ]
   }
 }

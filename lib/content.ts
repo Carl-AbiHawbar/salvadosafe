@@ -77,6 +77,67 @@ export type PagesContent = {
     heroImage: string;
     showroomImage: string;
   };
+  professionalSolutions: ProfessionalSolutions;
+  customLuxurySafe: CustomLuxurySafe;
+};
+
+export type LuxuryImage = { src: string; alt: string };
+
+export type CustomLuxurySafe = {
+  seo: { title: string; description: string };
+  hero: {
+    eyebrow: string;
+    title: string;
+    tagline: string;
+    intro: string;
+    buttons: SectorLink[];
+    image: LuxuryImage;
+  };
+  trustStrip: Stat[];
+  intro: { title: string; text: string };
+  gallery: { heading: string; images: LuxuryImage[] };
+  craftsmanship: { title: string; text: string; bullets: string[]; images: LuxuryImage[] };
+  finishes: { title: string; text: string; bullets: string[]; images: LuxuryImage[] };
+  bespokeRange: {
+    title: string;
+    paragraphs: string[];
+    images: LuxuryImage[];
+    note?: string;
+  };
+  closing: { heading: string; paragraphs: string[] }[];
+  cta: { title: string; text: string; button: SectorLink };
+  links: SectorLink[];
+};
+
+export type SectorLink = { label: string; href: string };
+
+export type Sector = {
+  icon: string;
+  title: string;
+  paragraphs: string[];
+  links: SectorLink[];
+};
+
+export type ProfessionalSolutions = {
+  seo: { title: string; description: string };
+  hero: {
+    eyebrow: string;
+    title: string;
+    tagline: string;
+    paragraphs: string[];
+    stats: Stat[];
+  };
+  sectorsHeading: string;
+  sectors: Sector[];
+  expertise: {
+    title: string;
+    intro: string;
+    points: string[];
+    closing: string;
+    /** PS1, shown only once client-site privacy is approved. */
+    image?: { src: string; alt: string; caption?: string };
+  };
+  cta: { title: string; text: string; button: SectorLink };
 };
 
 export type SiteConfig = {

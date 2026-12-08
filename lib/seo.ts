@@ -342,3 +342,34 @@ export function webSiteSchema() {
     inLanguage: "en-LB",
   };
 }
+
+/**
+ * Article structured data for the blog posts, as the handover's release
+ * checklist requires. Dates are omitted rather than invented: the copy carries
+ * no publication date, and a wrong one is worse than none.
+ */
+export function articleSchema(article: {
+  slug: string;
+  title: string;
+  description: string;
+  image?: string | null;
+}) {
+  return {
+    "@context": "https://schema.org",
+    "@type": "Article",
+    headline: article.title,
+    description: article.description,
+    mainEntityOfPage: {
+      "@type": "WebPage",
+      "@id": canonicalUrl(`/blog/${article.slug}`),
+    },
+    ...(absoluteImageUrl(article.image) ? { image: absoluteImageUrl(article.image) } : {}),
+    author: { "@type": "Organization", name: SITE_NAME, url: SITE_URL },
+    publisher: {
+      "@type": "Organization",
+      name: SITE_NAME,
+      url: SITE_URL,
+      logo: { "@type": "ImageObject", url: absoluteImageUrl("/images/brand/logo.png") },
+    },
+  };
+}

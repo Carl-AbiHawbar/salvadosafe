@@ -28,6 +28,8 @@ ROOT = Path(__file__).resolve().parents[1]
 MEDIA = ROOT / "_dec2026-handover"
 BRAND = ROOT / "public" / "images" / "brand"
 PRODUCT_IMAGES = ROOT / "public" / "images" / "products"
+LUXURY_DIR = ROOT / "public" / "images" / "luxury"
+EDITORIAL_DIR = ROOT / "public" / "images" / "editorial"
 PAGES = ROOT / "content" / "pages.json"
 PRODUCTS = ROOT / "content" / "products.json"
 
@@ -145,10 +147,89 @@ def section_1(products: list[dict]) -> list[str]:
     return changed
 
 
+# Section 2: the 38 Custom Luxury Safes images, in the document's order.
+# L01-L26 run image5..image30; L27-L35 run image32..image40; L36-L38 are the
+# three newly supplied Salvado interiors.
+LUXURY_IMAGES: list[tuple[str, str, str]] = [
+    ("L01", "image5.png", "01-champagne-safe-quilted-exterior.webp"),
+    ("L02", "image6.png", "02-champagne-safe-wood-drawers.webp"),
+    ("L03", "image7.png", "03-champagne-tall-safe-exterior.webp"),
+    ("L04", "image8.png", "04-champagne-safe-watch-winders-quilted-interior.webp"),
+    ("L05", "image9.png", "05-graphite-safe-exterior.webp"),
+    ("L06", "image10.png", "06-graphite-safe-watch-storage.webp"),
+    ("L07", "image11.png", "07-navy-blue-safe-watch-winders.webp"),
+    ("L08", "image12.png", "08-charcoal-compact-safe-closed.webp"),
+    ("L09", "image13.png", "09-charcoal-compact-safe-ajar.webp"),
+    ("L10", "image14.png", "10-charcoal-compact-safe-wood-drawers.webp"),
+    ("L11", "image15.png", "11-olive-green-safe-exterior.webp"),
+    ("L12", "image16.png", "12-olive-green-safe-watch-winders.webp"),
+    ("L13", "image17.png", "13-black-gloss-safe-light-wood.webp"),
+    ("L14", "image18.png", "14-black-tall-safe-exterior.webp"),
+    ("L15", "image19.png", "15-black-tall-safe-watch-collection.webp"),
+    ("L16", "image20.png", "16-silver-tall-safe-light-wood-interior.webp"),
+    ("L17", "image21.png", "17-champagne-safe-shelves-watch-winders.webp"),
+    ("L18", "image22.png", "18-turquoise-safe-white-interior.webp"),
+    ("L19", "image23.png", "19-silver-compact-safe-led-drawers.webp"),
+    ("L20", "image24.png", "20-champagne-compact-safe-glass-shelves.webp"),
+    ("L21", "image25.png", "21-wood-drawers-jewellery-storage.webp"),
+    ("L22", "image26.png", "22-dark-drawer-jewellery-compartments.webp"),
+    ("L23", "image27.png", "23-white-drawer-jewellery-tray.webp"),
+    ("L24", "image28.png", "24-white-drawer-watch-and-jewellery-tray.webp"),
+    ("L25", "image29.png", "25-cream-drawer-fitted-tray.webp"),
+    ("L26", "image30.png", "26-integrated-power-and-usb.webp"),
+    ("L27", "image32.jpg", "27-champagne-quilted-door-hinge.webp"),
+    ("L28", "image33.png", "28-graphite-quilted-door-detail.webp"),
+    ("L29", "image34.png", "29-graphite-safe-quilted-door.webp"),
+    ("L30", "image35.png", "30-champagne-door-finish.webp"),
+    ("L31", "image36.png", "31-gold-metallic-finish-detail.webp"),
+    ("L32", "image37.png", "32-gold-toned-hinge-detail.webp"),
+    ("L33", "image38.png", "33-silver-hinge-detail.webp"),
+    ("L34", "image39.png", "34-silver-safe-interior-detail.webp"),
+    ("L35", "image40.png", "35-turquoise-hinge-detail.webp"),
+    ("L36", "image31.jpg", "salvado-gold-custom-safe-interior.webp"),
+    ("L37", "image41.jpg", "salvado-custom-wooden-drawers.webp"),
+    ("L38", "image42.jpg", "salvado-custom-vertical-interior.webp"),
+]
+
+# Sections 3 and 4. Thumbnails are exclusive to /blog, heroes to their article.
+EDITORIAL_IMAGES = {
+    "PS1": ("image43.png", "salvado-crane-delivery.webp"),
+    "R1": ("image46.png", "salvado-storefront-orange-car.webp"),
+    "B2T": ("image52.jpg", "salvado-high-security-safe-open.webp"),
+    "B3T": ("image58.jpg", "olle-luxury-safe-gallery-32.webp"),
+    "VD8": ("image3.jpg", "wertheim-vault-door-installation-angle.webp"),
+    "B1H": ("image53.jpg", "salvado-showroom-range-blog.webp"),
+    "B2H": ("image54.jpg", "salvado-high-security-safe-closed.webp"),
+    "B3H": ("image55.png", "salvado-luxury-safe-walnut-watch-winders.webp"),
+    "VD7": ("image2.jpg", "wertheim-vault-door-installation-open.webp"),
+}
+
+# image44, image51, image56 and image57 are the document's reserve assets
+# (B1, VR0, R2, R3). They are deliberately not imported: "Do not publish
+# reserve images unless Salvado approves them."
+
+
+def section_2_4_images() -> list[str]:
+    changed: list[str] = []
+    for ident, source, name in LUXURY_IMAGES:
+        target = LUXURY_DIR / name
+        if not target.exists():
+            convert(source, target)
+            changed.append(f"2  {ident} -> luxury/{name}")
+    for ident, (source, name) in EDITORIAL_IMAGES.items():
+        target = EDITORIAL_DIR / name
+        if not target.exists():
+            convert(source, target)
+            changed.append(f"3/4  {ident} -> editorial/{name}")
+    return changed
+
+
 def main() -> None:
     pages = json.loads(PAGES.read_text(encoding="utf-8"))
     products = json.loads(PRODUCTS.read_text(encoding="utf-8"))
-    changed = section_0(pages) + section_1(products)
+    LUXURY_DIR.mkdir(parents=True, exist_ok=True)
+    EDITORIAL_DIR.mkdir(parents=True, exist_ok=True)
+    changed = section_0(pages) + section_1(products) + section_2_4_images()
     PAGES.write_text(json.dumps(pages, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
     PRODUCTS.write_text(json.dumps(products, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
     print("\n".join(changed) if changed else "nothing to change")

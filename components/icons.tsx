@@ -185,3 +185,67 @@ export function CloseIcon(props: IconProps) {
     </svg>
   );
 }
+
+/* Sector icons for the Professional Solutions page. */
+
+export function GemIcon(props: IconProps) {
+  return (
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round" width="24" height="24" {...props}>
+      <path d="M6 3h12l3 6-9 12L3 9z" />
+      <path d="M3 9h18" />
+      <path d="M9 3 7.5 9 12 21l4.5-12L15 3" />
+    </svg>
+  );
+}
+
+export function LandmarkIcon(props: IconProps) {
+  return (
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round" width="24" height="24" {...props}>
+      <path d="M12 3 2 8h20z" />
+      <path d="M5 11v7M10 11v7M14 11v7M19 11v7" />
+      <path d="M3 21h18" />
+    </svg>
+  );
+}
+
+export function ConstructionIcon(props: IconProps) {
+  return (
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round" width="24" height="24" {...props}>
+      <path d="M3 21h18" />
+      <path d="M5 21v-9l7-4 7 4v9" />
+      <path d="M9 21v-5h6v5" />
+      <path d="M12 3v2" />
+    </svg>
+  );
+}
+
+export function BuildingIcon(props: IconProps) {
+  return (
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round" width="24" height="24" {...props}>
+      <rect x="4" y="3" width="16" height="18" rx="1.5" />
+      <path d="M8 7h2M14 7h2M8 11h2M14 11h2M8 15h2M14 15h2" />
+      <path d="M10 21v-3h4v3" />
+    </svg>
+  );
+}
+
+export function HotelIcon(props: IconProps) {
+  return (
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round" width="24" height="24" {...props}>
+      <path d="M3 20V9l9-5 9 5v11" />
+      <path d="M3 20h18" />
+      <rect x="9" y="12" width="6" height="8" rx="1" />
+      <path d="M7 8h2M15 8h2" />
+    </svg>
+  );
+}
+
+export function CompassIcon(props: IconProps) {
+  return (
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round" width="24" height="24" {...props}>
+      <circle cx="12" cy="4" r="1.6" />
+      <path d="M12 5.6 6 20M12 5.6 18 20" />
+      <path d="M8.4 14h7.2" />
+    </svg>
+  );
+}
