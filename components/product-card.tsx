@@ -15,19 +15,32 @@ function specLine(specs: Product["specs"]): string | null {
   return specs.weight ? `${size} · ${specs.weight} kg` : size;
 }
 
-export function ProductCard({ product }: { product: Product }) {
+export function ProductCard({
+  product,
+  allowTextOnly = false,
+}: {
+  product: Product;
+  /**
+   * Honour the product's textOnlyCard flag. Only the vault category asks for
+   * cards without photographs; everywhere else — the homepage selection,
+   * related products, the catalogue — the product still needs its picture, so
+   * the flag is ignored unless the caller opts in.
+   */
+  allowTextOnly?: boolean;
+}) {
   const categoryLabel = productCategoryLabel(product);
   const href = `/product/${product.slug}`;
   const measurements = specLine(product.specs);
+  const textOnly = allowTextOnly && product.textOnlyCard;
   // Cross-fade to the next gallery shot on hover. Only products with a gallery
   // get the second image, so the rest of the grid loads exactly as before.
   // A text-only card carries no photograph at all, so it shows neither an
   // image nor the "Photo on request" placeholder.
-  const [image, hoverImage] = product.textOnlyCard ? [] : productImages(product);
+  const [image, hoverImage] = textOnly ? [] : productImages(product);
 
   return (
     <article className="group flex h-full flex-col overflow-hidden rounded-2xl border border-line bg-white shadow-card transition-all duration-300 hover:-translate-y-1 hover:border-brand/30 hover:shadow-soft">
-      {!product.textOnlyCard && (
+      {!textOnly && (
       <Link
         href={href}
         className="relative block aspect-square overflow-hidden bg-surface"
@@ -88,7 +101,7 @@ export function ProductCard({ product }: { product: Product }) {
             className={`mt-1.5 hidden text-center text-[12px] leading-relaxed text-muted sm:block sm:text-left sm:text-[13px]${
               // A text-only card has no photograph to carry it, so its copy is
               // shown in full rather than clamped to two lines.
-              product.textOnlyCard ? "" : " md:line-clamp-2"
+              textOnly ? "" : " md:line-clamp-2"
             }`}
           >
             {product.desc}

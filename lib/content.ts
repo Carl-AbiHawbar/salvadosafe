@@ -10,7 +10,8 @@ export type ShowroomImage = {
   imgClass?: string;
   captionOverlay?: boolean;
 };
-export type HeroSlide = { img: string; title: string; sub: string };
+/** `focus` is an object-position class, for slides whose subject is off-centre. */
+export type HeroSlide = { img: string; title: string; sub: string; focus?: string };
 export type Review = { name: string; when: string; text: string; color: string };
 export type InstagramPost = { image: string; caption: string; href: string; alt?: string };
 export type IconPoint = { icon: string; title: string; text: string };
@@ -79,6 +80,39 @@ export type PagesContent = {
   };
   professionalSolutions: ProfessionalSolutions;
   customLuxurySafe: CustomLuxurySafe;
+  vaultDoors: VaultPage;
+  vaultRooms: VaultPage;
+};
+
+export type VaultFigure = { src: string; alt: string; caption?: string; wide?: boolean };
+
+export type VaultSection = {
+  heading: string;
+  paragraphs?: string[];
+  bullets?: string[];
+  /** A wide image placed above the list it illustrates. */
+  image?: VaultFigure;
+  /** An image set beside the section's list or copy. */
+  sideImage?: VaultFigure;
+  closing?: string;
+};
+
+export type VaultPage = {
+  seo: { title: string; description: string };
+  hero: {
+    eyebrow: string;
+    title: string;
+    tagline: string;
+    certification: string;
+    image: VaultFigure;
+    buttons: SectorLink[];
+  };
+  sections: VaultSection[];
+  /** Installation photograph, labelled work in progress. */
+  installation?: VaultFigure;
+  cta: { title: string; text: string; button: SectorLink };
+  crossLink: { title: string; text: string; button: SectorLink };
+  links: SectorLink[];
 };
 
 export type LuxuryImage = { src: string; alt: string };

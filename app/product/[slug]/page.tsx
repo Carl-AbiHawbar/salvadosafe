@@ -7,6 +7,7 @@ import { ProductCard } from "@/components/cards";
 import { SectionHeading } from "@/components/sections";
 import { ProductGallery } from "@/components/product-gallery";
 import { CustomLuxurySafePage } from "@/components/custom-luxury-safe";
+import { VaultPageBody } from "@/components/vault-page";
 import { GetQuoteButton } from "@/components/cta";
 import { getPublicProducts, getProduct, getCategory, similarProducts, isPublicProduct, type Product } from "@/lib/catalog";
 import { productImages, resolveProductFaqs } from "@/lib/catalog-types";
@@ -25,6 +26,16 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
   const { slug } = await params;
   const product = getProduct(slug);
   if (!product) return { title: "Product" };
+  if (product.slug === "vault-doors" || product.slug === "vault-rooms") {
+    const pages = getPagesContent();
+    const vault = product.slug === "vault-doors" ? pages.vaultDoors : pages.vaultRooms;
+    return pageMetadata({
+      title: vault.seo.title.replace(" | Salvado", ""),
+      description: vault.seo.description,
+      path: `/product/${product.slug}`,
+      image: vault.hero.image.src,
+    });
+  }
   if (product.slug === "custom-luxury-safe") {
     const luxury = getPagesContent().customLuxurySafe;
     return pageMetadata({
@@ -76,6 +87,11 @@ export default async function ProductPage({ params }: { params: Promise<{ slug: 
   // standard product template, so it is rendered from its own component.
   if (product.slug === "custom-luxury-safe") {
     return <CustomLuxurySafePage content={getPagesContent().customLuxurySafe} />;
+  }
+  // The vault pages replace the standard template with the approved copy.
+  if (product.slug === "vault-doors" || product.slug === "vault-rooms") {
+    const pages = getPagesContent();
+    return <VaultPageBody content={product.slug === "vault-doors" ? pages.vaultDoors : pages.vaultRooms} />;
   }
 
   const category = getCategory(product.category);

@@ -57,7 +57,7 @@ export function HeroSlider({ slides }: { slides: HeroSlide[] }) {
   return (
     <section
       ref={containerRef}
-      className="relative h-[64svh] min-h-[500px] max-h-[640px] w-full overflow-hidden select-none md:h-[58vh] md:min-h-[420px] md:max-h-[560px]"
+      className="relative h-[72svh] min-h-[540px] max-h-[760px] w-full overflow-hidden select-none md:h-[70vh] md:min-h-[520px] md:max-h-[720px]"
       onTouchStart={onTouchStart}
       onTouchMove={onTouchMove}
       onTouchEnd={onTouchEnd}
@@ -82,7 +82,7 @@ export function HeroSlider({ slides }: { slides: HeroSlide[] }) {
               src={s.img}
               alt=""
               aria-hidden
-              className="absolute inset-0 h-full w-full object-cover object-center"
+              className={`absolute inset-0 h-full w-full object-cover ${s.focus ?? "object-center"}`}
             />
             <div className="absolute inset-0 bg-gradient-to-r from-black/85 via-black/60 to-black/35" />
           </div>
