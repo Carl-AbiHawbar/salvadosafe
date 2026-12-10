@@ -5,10 +5,40 @@ import Link from "next/link";
 import type { Product, Category } from "@/lib/catalog-types";
 import { SearchIcon, CloseIcon } from "./icons";
 
+type GradeEntry = {
+  slug: string;
+  grade: string;
+  h1: string;
+  series: string;
+  desc: string;
+};
+
 type CatalogData = {
   products: Product[];
   categories: Pick<Category, "slug" | "name" | "short">[];
+  grades: GradeEntry[];
 };
+
+const ROMAN_TO_NUMBER: Record<string, string> = {
+  i: "1", ii: "2", iii: "3", iv: "4", v: "5", vi: "6", vii: "7",
+  viii: "8", ix: "9", x: "10", xi: "11", xii: "12", xiii: "13",
+};
+
+/**
+ * Put a grade into one spelling, so "Grade II" and "grade 2" both become
+ * "grade 2" and match each other. The catalogue writes grades in Roman
+ * numerals; people search for them in digits.
+ *
+ * Only numerals directly after the word "grade" are converted, so an ordinary
+ * "i" or "v" elsewhere in a name or description is left alone.
+ */
+function canonical(text: string): string {
+  return text
+    .toLowerCase()
+    .replace(/\bgrade\s+([ivx]+)\b/g, (match, numeral: string) =>
+      ROMAN_TO_NUMBER[numeral] ? `grade ${ROMAN_TO_NUMBER[numeral]}` : match
+    );
+}
 
 export function SiteSearch({
   className = "",
@@ -28,25 +58,28 @@ export function SiteSearch({
     fetch("/api/catalog")
       .then((r) => r.json())
       .then((data: CatalogData) => setCatalog(data))
-      .catch(() => setCatalog({ products: [], categories: [] }));
+      .catch(() => setCatalog({ products: [], categories: [], grades: [] }));
   }, [open, catalog]);
 
-  const q = query.trim().toLowerCase();
+  const q = canonical(query.trim());
 
   const results = useMemo(() => {
-    if (!catalog || q.length < 2) return { products: [], categories: [] };
+    if (!catalog || q.length < 2) return { products: [], categories: [], grades: [] };
+    const hit = (...fields: (string | null | undefined)[]) =>
+      fields.some((field) => field && canonical(field).includes(q));
+
+    // Grades lead: a search for "grade 2" wants the Grade II page, and its
+    // models are deliberately not listed as individual products.
+    const matchedGrades = (catalog.grades ?? [])
+      .filter((g) => hit(g.grade, g.h1, g.series, g.desc))
+      .slice(0, 5);
     const matchedProducts = catalog.products
-      .filter(
-        (p) =>
-          p.name.toLowerCase().includes(q) ||
-          p.desc.toLowerCase().includes(q) ||
-          (p.sub && p.sub.toLowerCase().includes(q))
-      )
+      .filter((p) => hit(p.name, p.desc, p.sub))
       .slice(0, 6);
     const matchedCategories = catalog.categories
-      .filter((c) => c.name.toLowerCase().includes(q) || c.short.toLowerCase().includes(q))
+      .filter((c) => hit(c.name, c.short))
       .slice(0, 4);
-    return { products: matchedProducts, categories: matchedCategories };
+    return { products: matchedProducts, categories: matchedCategories, grades: matchedGrades };
   }, [catalog, q]);
 
   useEffect(() => {
@@ -106,10 +139,30 @@ export function SiteSearch({
             <div className="max-h-[60vh] overflow-y-auto p-3">
               {q.length < 2 ? (
                 <p className="px-2 py-6 text-center text-[14px] text-muted">Type at least 2 characters to search</p>
-              ) : results.products.length === 0 && results.categories.length === 0 ? (
+              ) : results.products.length === 0 &&
+                results.categories.length === 0 &&
+                results.grades.length === 0 ? (
                 <p className="px-2 py-6 text-center text-[14px] text-muted">No results for &ldquo;{query}&rdquo;</p>
               ) : (
                 <>
+                  {results.grades.length > 0 && (
+                    <div className="mb-4">
+                      <p className="mb-2 px-2 text-[11px] font-bold uppercase tracking-wider text-muted">
+                        Security Grades
+                      </p>
+                      {results.grades.map((g) => (
+                        <Link
+                          key={g.slug}
+                          href={`/grade/${g.slug}`}
+                          onClick={() => setOpen(false)}
+                          className="block rounded-lg px-3 py-2.5 text-[14px] font-medium text-ink hover:bg-brand-soft hover:text-brand"
+                        >
+                          {g.h1}
+                          <span className="ml-2 text-[12px] text-muted">{g.series}</span>
+                        </Link>
+                      ))}
+                    </div>
+                  )}
                   {results.categories.length > 0 && (
                     <div className="mb-4">
                       <p className="mb-2 px-2 text-[11px] font-bold uppercase tracking-wider text-muted">Categories</p>
